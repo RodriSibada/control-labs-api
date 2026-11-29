@@ -1,13 +1,9 @@
 import { Router } from 'express';
+import authRoutes from './auth.routes';
 import loanRoutes from './loan.routes';
-import usersRoutes from './users.routes';
-import labsRoutes from './labs.routes'
-import equipmentsRoutes from './equipments.routes'
 
 const router = Router();
+router.use('/auth', authRoutes);
 router.use('/loans', loanRoutes);
-router.use('/users', usersRoutes);
-router.use('/labs', labsRoutes);
-router.use('/equipments', equipmentsRoutes);
 
 export default router;
