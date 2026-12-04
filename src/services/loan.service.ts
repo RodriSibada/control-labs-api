@@ -6,6 +6,12 @@ export class LoanService {
   constructor(private readonly loanRepository: LoanRepository) {}
 
   public async createLoan(input: ICreateLoanDTO): Promise<Loan> {
+    if (!Number.isInteger(input.numeroPc) || input.numeroPc <= 0) {
+      throw new DomainError(
+        'VALIDATION_ERROR',
+        'El número de PCs debe ser un entero positivo.'
+      );
+    }
     if (!(await this.loanRepository.isActiveInstructor(input.instructorId))) {
       throw new DomainError(
         'VALIDATION_ERROR',
