@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { requireUser } from '../auth/require-user';
 import { equipmentService } from '../container';
 import { EquipmentState, EquipmentType } from '../domain/catalogs';
 import { CreateEquipmentRequestDTO, PatchEquipmentRequestDTO } from '../dtos/equipment.dto';
@@ -49,7 +50,7 @@ export class EquipmentController {
     req: Request<{ id: string }, unknown, PatchEquipmentRequestDTO>,
     res: Response
   ): Promise<void> => {
-    const equipment = await equipmentService.updateEquipment(req.params.id, req.body);
+    const equipment = await equipmentService.updateEquipment(req.params.id, req.body, requireUser(req));
     res.status(200).json({ success: true, data: equipment });
   };
 }

@@ -20,7 +20,7 @@ router.get(
 router.post('/', authorize('ADMIN'), validateCreateRoomPayload, RoomsController.createRoom);
 router.patch(
   '/:id',
-  authorize('ADMIN'),
+  authorize('ADMIN', 'GUARDA'),
   validateUuidParam('ambiente'),
   validatePatchRoomPayload,
   RoomsController.updateRoom

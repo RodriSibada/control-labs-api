@@ -1,3 +1,4 @@
+import { AuthenticatedUser } from '../auth/authenticated-user';
 import { CreateRoomRequestDTO, PatchRoomRequestDTO, RoomListFilters } from '../dtos/room.dto';
 import { DomainError } from '../errors/domain.error';
 import { Room, RoomChanges, RoomRepository } from '../repositories/room.repository';
@@ -18,8 +19,16 @@ export class RoomService {
     });
   }
 
-  public async updateRoom(id: string, input: PatchRoomRequestDTO): Promise<Room> {
+  public async updateRoom(
+    id: string,
+    input: PatchRoomRequestDTO,
+    actor: AuthenticatedUser
+  ): Promise<Room> {
     const roomId = id.toLowerCase();
+    // GUARDA solo puede cambiar el estado del ambiente (p. ej. ponerlo en MANTENIMIENTO).
+    if (actor.rol === 'GUARDA' && (input.nombre !== undefined || input.bloque !== undefined || input.capacidadPcs !== undefined)) {
+      throw new DomainError('FORBIDDEN', 'Solo puedes cambiar el estado del ambiente.');
+    }
     const current = await this.roomRepository.findById(roomId);
     if (!current) {
       throw new DomainError('NOT_FOUND', `No existe un ambiente con identificador ${roomId}.`);

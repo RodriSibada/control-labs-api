@@ -15,7 +15,7 @@ export class IncidentsController {
     res.status(201).json({ success: true, data: incident });
   };
 
-  // ADMIN ve el historial completo; GUARDA e INSTRUCTOR, solo lo que reportaron.
+  // ADMIN e INSTRUCTOR ven todas; GUARDA, solo las que reportó.
   public static getIncidentsByFilter = async (
     req: Request<
       Record<string, string>,
@@ -31,7 +31,7 @@ export class IncidentsController {
       ...(estado ? { estado } : {}),
       ...(prioridad ? { prioridad } : {}),
       ...(equipmentId ? { equipmentId } : {}),
-      ...(user.rol === 'ADMIN' ? {} : { reportedBy: user.id })
+      ...(user.rol === 'GUARDA' ? { reportedBy: user.id } : {})
     });
     res.status(200).json({ success: true, data: incidents });
   };

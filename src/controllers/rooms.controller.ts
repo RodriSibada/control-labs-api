@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { requireUser } from '../auth/require-user';
 import { roomService } from '../container';
 import { RoomState } from '../domain/catalogs';
 import { CreateRoomRequestDTO, PatchRoomRequestDTO } from '../dtos/room.dto';
@@ -29,7 +30,7 @@ export class RoomsController {
     req: Request<{ id: string }, unknown, PatchRoomRequestDTO>,
     res: Response
   ): Promise<void> => {
-    const room = await roomService.updateRoom(req.params.id, req.body);
+    const room = await roomService.updateRoom(req.params.id, req.body, requireUser(req));
     res.status(200).json({ success: true, data: room });
   };
 }

@@ -18,7 +18,7 @@ router.post('/', authorize('ADMIN'), validateCreateUserPayload, UsersController.
 router.get('/:id', authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'), validateUserId, UsersController.getUserById);
 router.patch(
   '/:id',
-  authorize('ADMIN'),
+  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
   validateUserId,
   validatePatchUserPayload,
   UsersController.updateUser

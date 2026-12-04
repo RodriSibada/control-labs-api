@@ -41,6 +41,15 @@ export class UserService {
   ): Promise<UserView> {
     const userId = id.toLowerCase();
     const isSelf = actor.id.toLowerCase() === userId;
+    // No ADMIN: solo puede editar su propio perfil, y solo nombre y contraseña.
+    if (actor.rol !== 'ADMIN') {
+      if (!isSelf) {
+        throw new DomainError('FORBIDDEN', 'Solo puedes editar tu propio perfil.');
+      }
+      if (input.rol !== undefined || input.activo !== undefined) {
+        throw new DomainError('FORBIDDEN', 'Solo puedes cambiar tu nombre y tu contraseña.');
+      }
+    }
     if (isSelf && ((input.rol !== undefined && input.rol !== actor.rol) || input.activo === false)) {
       throw new DomainError(
         'CONFLICT',

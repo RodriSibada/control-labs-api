@@ -13,7 +13,7 @@ const router = Router();
 router.use(authenticate);
 router.get(
   '/',
-  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
+  authorize('ADMIN', 'GUARDA'),
   validateEquipmentListQuery,
   EquipmentController.getEquipmentByFilter
 );
@@ -25,7 +25,7 @@ router.post(
 );
 router.patch(
   '/:id',
-  authorize('ADMIN'),
+  authorize('ADMIN', 'INSTRUCTOR'),
   validateUuidParam('equipo'),
   validatePatchEquipmentPayload,
   EquipmentController.updateEquipment

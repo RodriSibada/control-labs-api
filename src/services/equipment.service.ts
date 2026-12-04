@@ -4,6 +4,7 @@ import {
   PatchEquipmentRequestDTO
 } from '../dtos/equipment.dto';
 import { EquipmentType } from '../domain/catalogs';
+import { AuthenticatedUser } from '../auth/authenticated-user';
 import { DomainError } from '../errors/domain.error';
 import {
   Equipment,
@@ -38,8 +39,16 @@ export class EquipmentService {
     });
   }
 
-  public async updateEquipment(id: string, input: PatchEquipmentRequestDTO): Promise<Equipment> {
+  public async updateEquipment(
+    id: string,
+    input: PatchEquipmentRequestDTO,
+    actor: AuthenticatedUser
+  ): Promise<Equipment> {
     const equipmentId = id.toLowerCase();
+    // INSTRUCTOR solo cambia el estado técnico; el traslado de ambiente es de ADMIN.
+    if (actor.rol === 'INSTRUCTOR' && input.roomId !== undefined) {
+      throw new DomainError('FORBIDDEN', 'Solo puedes cambiar el estado técnico del equipo.');
+    }
     const current = await this.equipmentRepository.findById(equipmentId);
     if (!current) {
       throw new DomainError('NOT_FOUND', `No existe un equipo con identificador ${equipmentId}.`);

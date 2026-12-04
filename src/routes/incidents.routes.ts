@@ -25,7 +25,7 @@ router.get(
 );
 router.patch(
   '/:id/status',
-  authorize('ADMIN'),
+  authorize('ADMIN', 'INSTRUCTOR'),
   validateBigIntParam('novedad'),
   validateIncidentStatusPayload,
   IncidentsController.updateIncidentStatus
